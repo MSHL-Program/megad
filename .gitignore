@@ -6,3 +6,4 @@ dist/
 *.zip
 .venv/
 venv/
+.ddanjitzero_signing_key
