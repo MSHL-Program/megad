@@ -6,4 +6,3 @@ dist/
 *.zip
 .venv/
 venv/
-.maeshillock_signing_key
