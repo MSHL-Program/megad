@@ -1,4 +1,4 @@
-"""딴짓제로 GUI: focus timer, usage stats, tray icon."""
+"""매실락 GUI: focus timer, usage stats, tray icon."""
 
 import os
 import queue
@@ -11,8 +11,8 @@ from datetime import date
 from pathlib import Path
 from tkinter import messagebox, simpledialog, ttk
 
-import ddanjit_core as core
-import ddanjit_win as win
+import maeshillock_core as core
+import maeshillock_win as win
 
 VERSION = "0.1.0"
 BUY_URL = ""  # 결제 페이지 주소 (토스페이먼츠 / 페이앱 / Gumroad 등). 비어 있으면 '준비 중' 안내.
@@ -24,16 +24,16 @@ CARD = "#161a1f"
 LINE = "#262c33"
 BTN = "#1e232a"
 BTN_HOVER = "#2a313a"
-ACCENT = "#ff8a3d"
-ACCENT_HOVER = "#ffa266"
-ACCENT_DIM = "#5a3a22"
+ACCENT = "#86c46b"
+ACCENT_HOVER = "#9dd383"
+ACCENT_DIM = "#2f4a2a"
 BLUE = "#5b9cff"
 DANGER = "#ef5350"
 TEXT = "#f3f5f7"
 MUTED = "#8a939c"
 
 INSTANCE_PORT = 47392
-AUTOSTART_NAME = "DdanjitZero"
+AUTOSTART_NAME = "MaeshilLock"
 RUN_KEY = "Software\\Microsoft\\Windows\\" + "Current" + "Version\\" + "Run"
 TICK = 2.0
 UNLOCK_SECONDS = 300
@@ -185,7 +185,7 @@ class App:
                      bordercolor=LINE, lightcolor=BTN, darkcolor=BTN, focusthickness=0)
         st.map("TButton", background=[("disabled", BG), ("active", BTN_HOVER)],
                foreground=[("disabled", "#4b525a")])
-        st.configure("Accent.TButton", font=(fam, 12, "bold"), padding=(26, 12), foreground="#14100c",
+        st.configure("Accent.TButton", font=(fam, 12, "bold"), padding=(26, 12), foreground="#0f1a0c",
                      background=ACCENT, bordercolor=ACCENT, lightcolor=ACCENT, darkcolor=ACCENT)
         st.map("Accent.TButton", background=[("disabled", ACCENT_DIM), ("active", ACCENT_HOVER)])
         st.configure("Stop.TButton", font=(fam, 12, "bold"), padding=(26, 12), foreground=TEXT,
@@ -361,7 +361,7 @@ class App:
 
     def _update_badge(self):
         if self.pro:
-            self.badge.configure(text="PRO", fg="#14100c", bg=ACCENT, cursor="arrow", highlightthickness=0)
+            self.badge.configure(text="PRO", fg="#0f1a0c", bg=ACCENT, cursor="arrow", highlightthickness=0)
         else:
             self.badge.configure(text=f"Pro 업그레이드  {PRO_PRICE}", fg=ACCENT, bg=HEAD,
                                  highlightthickness=1, highlightbackground=ACCENT)
@@ -481,7 +481,7 @@ class App:
             cv.create_text(w / 2, h / 2 - 30, text="🔒  Pro에서 볼 수 있어요", fill=TEXT, font=self.f_big)
             cv.create_text(w / 2, h / 2 + 4, text="일주일 동안 어디에 시간을 썼는지, 집중은 얼마나 했는지 보여드려요.",
                            fill=MUTED, font=self.f_norm)
-            btn = tk.Label(cv, text=f"  Pro 업그레이드  {PRO_PRICE}  ", bg=ACCENT, fg="#14100c",
+            btn = tk.Label(cv, text=f"  Pro 업그레이드  {PRO_PRICE}  ", bg=ACCENT, fg="#0f1a0c",
                            font=self.f_bold, cursor="hand2", pady=6)
             btn.bind("<Button-1>", lambda e: self.open_pro())
             cv.create_window(w / 2, h / 2 + 48, window=btn)
@@ -832,7 +832,7 @@ class App:
             M("완전히 종료", lambda: self.ui(self.quit_app), enabled=lambda item: core.can_stop(self.session)),
         )
         try:
-            self.tray = pystray.Icon("DdanjitZero", img, core.APP_NAME, menu)
+            self.tray = pystray.Icon("MaeshilLock", img, core.APP_NAME, menu)
             threading.Thread(target=self.tray.run, daemon=True).start()
         except Exception as e:
             core.log(f"트레이 생성 실패: {e}")

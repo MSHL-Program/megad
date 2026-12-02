@@ -6,12 +6,12 @@ import tempfile
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-TMP = Path(tempfile.mkdtemp(prefix="ddanjit_test_"))
+TMP = Path(tempfile.mkdtemp(prefix="maeshillock_test_"))
 os.environ["HOME"] = str(TMP)
 os.environ["USERPROFILE"] = str(TMP)
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-import ddanjit_core as core  # noqa: E402
+import maeshillock_core as core  # noqa: E402
 
 RESULTS = []
 

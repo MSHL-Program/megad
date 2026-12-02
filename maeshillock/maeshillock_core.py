@@ -1,4 +1,4 @@
-"""딴짓제로 core: usage stats, focus sessions, blocking rules, Pro license, password.
+"""매실락 core: usage stats, focus sessions, blocking rules, Pro license, password.
 
 Nothing here touches Windows APIs, so it runs (and is tested) on any OS.
 """
@@ -12,8 +12,8 @@ import time
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-APP_NAME = "딴짓제로"
-DATA_DIR = Path.home() / ".ddanjitzero"
+APP_NAME = "매실락"
+DATA_DIR = Path.home() / ".maeshillock"
 USAGE_DIR = DATA_DIR / "usage"
 CONFIG_FILE = DATA_DIR / "config.json"
 SESSION_FILE = DATA_DIR / "session.json"
@@ -33,7 +33,7 @@ DEFAULT_BLOCK_SITES = ["youtube", "netflix", "instagram", "tiktok", "twitch", "�
 BROWSERS = {"chrome.exe", "msedge.exe", "firefox.exe", "whale.exe", "opera.exe", "brave.exe"}
 PROTECTED = {
     "explorer.exe", "system", "svchost.exe", "csrss.exe", "winlogon.exe", "lsass.exe",
-    "services.exe", "smss.exe", "dwm.exe", "taskmgr.exe", "ddanjitzero.exe",
+    "services.exe", "smss.exe", "dwm.exe", "taskmgr.exe", "maeshillock.exe",
     "python.exe", "pythonw.exe",
 }
 FRIENDLY = {
@@ -312,7 +312,7 @@ def license_info(key: str, public_key: str = None):
         from cryptography.exceptions import InvalidSignature
         raw = _unb32(key)
         payload, sig = raw[:-64], raw[-64:]
-        if not payload.startswith(b"DJZ1:"):
+        if not payload.startswith(b"MSL1:"):
             return None
         Ed25519PublicKey.from_public_bytes(bytes.fromhex(public_key)).verify(sig, payload)
         return payload[5:].decode("utf-8")
@@ -324,7 +324,7 @@ def license_info(key: str, public_key: str = None):
 
 def make_license(buyer_id: str, private_key_bytes: bytes) -> str:
     from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
-    payload = b"DJZ1:" + buyer_id.encode("utf-8")
+    payload = b"MSL1:" + buyer_id.encode("utf-8")
     sig = Ed25519PrivateKey.from_private_bytes(private_key_bytes).sign(payload)
     k = _b32(payload + sig)
     return "-".join(k[i:i + 6] for i in range(0, len(k), 6))

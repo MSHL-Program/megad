@@ -12,14 +12,14 @@ if errorlevel 1 (
 echo [1/3] 필요한 패키지 설치 중...
 python -m pip install --upgrade pyinstaller==6.11.1 psutil pystray pillow cryptography || goto :fail
 
-echo [2/3] DdanjitZero.exe 만드는 중...
+echo [2/3] MaeshilLock.exe 만드는 중...
 python -m PyInstaller --noconfirm --clean --onefile --windowed ^
-  --name DdanjitZero ^
+  --name MaeshilLock ^
   --hidden-import pystray._win32 ^
   --icon icon.ico ^
   --add-data "icon.ico;." ^
   --add-data "assets\mark_small.png;assets" ^
-  ddanjit_gui.py || goto :fail
+  maeshillock_gui.py || goto :fail
 
 echo [3/3] 설치 프로그램 만드는 중...
 set "NSIS="
@@ -41,8 +41,8 @@ if not defined NSIS (
 :done
 echo.
 echo 완료!
-echo   dist\DdanjitZero.exe              - 프로그램 단독 실행 파일
-echo   dist\DdanjitZero_Setup_x.y.z.exe  - 배포용 설치 프로그램
+echo   dist\MaeshilLock.exe              - 프로그램 단독 실행 파일
+echo   dist\MaeshilLock_Setup_x.y.z.exe  - 배포용 설치 프로그램
 explorer dist
 pause
 exit /b 0

@@ -1,10 +1,10 @@
-name: DdanjitZero
+name: MaeshilLock
 
 on:
   push:
-    paths: ["ddanjit/**", ".github/workflows/ddanjit.yml"]
+    paths: ["maeshillock/**", ".github/workflows/maeshillock.yml"]
   pull_request:
-    paths: ["ddanjit/**", ".github/workflows/ddanjit.yml"]
+    paths: ["maeshillock/**", ".github/workflows/maeshillock.yml"]
   workflow_dispatch:
 
 permissions:
@@ -12,7 +12,7 @@ permissions:
 
 defaults:
   run:
-    working-directory: ddanjit
+    working-directory: maeshillock
 
 jobs:
   build:
@@ -31,7 +31,7 @@ jobs:
         shell: python
         run: |
           import sys; sys.path.insert(0, ".")
-          import ddanjit_win as w
+          import maeshillock_win as w
           print("foreground:", w.foreground())
           print("idle:", w.idle_seconds())
           procs = w.processes()
@@ -41,10 +41,10 @@ jobs:
       - name: Build exe
         run: >
           python -m PyInstaller --noconfirm --clean --onefile --windowed
-          --name DdanjitZero --icon icon.ico
+          --name MaeshilLock --icon icon.ico
           --hidden-import pystray._win32
           --add-data "icon.ico;." --add-data "assets\mark_small.png;assets"
-          ddanjit_gui.py
+          maeshillock_gui.py
       - name: Build installer
         run: |
           choco install nsis -y --no-progress
@@ -52,18 +52,18 @@ jobs:
       - name: Install, run, uninstall
         shell: pwsh
         run: |
-          $setup = (Get-ChildItem dist\DdanjitZero_Setup_*.exe).FullName
+          $setup = (Get-ChildItem dist\MaeshilLock_Setup_*.exe).FullName
           Start-Process $setup -ArgumentList "/S" -Wait
-          $dir = "$env:LOCALAPPDATA\Programs\DdanjitZero"
-          foreach ($f in "DdanjitZero.exe","icon.ico","uninstall.exe") {
+          $dir = "$env:LOCALAPPDATA\Programs\MaeshilLock"
+          foreach ($f in "MaeshilLock.exe","icon.ico","uninstall.exe") {
             if (-not (Test-Path "$dir\$f")) { throw "missing after install: $f" }
           }
-          if (-not (Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run").DdanjitZero) { throw "autostart not registered" }
+          if (-not (Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run").MaeshilLock) { throw "autostart not registered" }
 
-          $p = Start-Process "$dir\DdanjitZero.exe" -ArgumentList "--tray" -PassThru
+          $p = Start-Process "$dir\MaeshilLock.exe" -ArgumentList "--tray" -PassThru
           Start-Sleep 15
           if ($p.HasExited) { throw "exited early (code $($p.ExitCode))" }
-          $log = Get-Content "$env:USERPROFILE\.ddanjitzero\log.txt" -Raw
+          $log = Get-Content "$env:USERPROFILE\.maeshillock\log.txt" -Raw
           Write-Host $log
           if ($log -notmatch "시작 \(v") { throw "app did not start" }
           if ($log -match "감시 오류") { throw "monitor loop error" }
@@ -71,12 +71,12 @@ jobs:
 
           Start-Process "$dir\uninstall.exe" -ArgumentList "/S","_?=$dir" -Wait
           Remove-Item "$dir\uninstall.exe" -ErrorAction SilentlyContinue
-          if (Test-Path "$dir\DdanjitZero.exe") { throw "exe left after uninstall" }
-          if ((Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run").DdanjitZero) { throw "autostart left after uninstall" }
+          if (Test-Path "$dir\MaeshilLock.exe") { throw "exe left after uninstall" }
+          if ((Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run").MaeshilLock) { throw "autostart left after uninstall" }
           Write-Host "install / run / uninstall OK"
       - uses: actions/upload-artifact@v4
         with:
-          name: DdanjitZero
+          name: MaeshilLock
           path: |
-            ddanjit/dist/DdanjitZero.exe
-            ddanjit/dist/DdanjitZero_Setup_*.exe
+            maeshillock/dist/MaeshilLock.exe
+            maeshillock/dist/MaeshilLock_Setup_*.exe

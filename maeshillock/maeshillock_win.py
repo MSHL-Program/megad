@@ -3,7 +3,7 @@ so the GUI still opens there for development."""
 
 import os
 
-import ddanjit_core as core
+import maeshillock_core as core
 
 try:
     import psutil

@@ -4,7 +4,7 @@
   python tools/make_license.py new 주문번호123  # make a key for one buyer
   python tools/make_license.py check <key>     # verify a key
 
-The private key is saved OUTSIDE the repo (~/.ddanjitzero_signing_key). Back it up somewhere safe:
+The private key is saved OUTSIDE the repo (~/.maeshillock_signing_key). Back it up somewhere safe:
 if you lose it you can't make keys that the released app accepts. Never commit it.
 """
 
@@ -13,10 +13,10 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-import ddanjit_core as core  # noqa: E402
+import maeshillock_core as core  # noqa: E402
 
-KEY_FILE = Path.home() / ".ddanjitzero_signing_key"
-CORE_FILE = Path(__file__).resolve().parent.parent / "ddanjit_core.py"
+KEY_FILE = Path.home() / ".maeshillock_signing_key"
+CORE_FILE = Path(__file__).resolve().parent.parent / "maeshillock_core.py"
 
 
 def load_private() -> bytes:
@@ -43,7 +43,7 @@ def init():
     src = re.sub(r'LICENSE_PUBLIC_KEY = "[0-9a-f]*"', f'LICENSE_PUBLIC_KEY = "{pub}"', src)
     CORE_FILE.write_text(src, encoding="utf-8")
     print(f"서명 키 저장: {KEY_FILE}  (꼭 백업하세요, 절대 커밋하지 마세요)")
-    print(f"공개 키를 ddanjit_core.py 에 넣었습니다: {pub}")
+    print(f"공개 키를 maeshillock_core.py 에 넣었습니다: {pub}")
     print("이 변경을 커밋하고 다시 빌드해야 배포판에서 키가 통합니다.")
 
 
