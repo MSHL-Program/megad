@@ -6,7 +6,7 @@ Free code signing provided by [SignPath.io](https://about.signpath.io/), certifi
 
 Only the Windows installer (`MaeGuard_Setup_*.exe`) and the program it installs (`MaeGuard.exe`) are signed.
 They are built from this repository by the GitHub Actions workflow in `.github/workflows/build.yml`
-and published on the [Releases](https://github.com/MSHwild/megad/releases) page. Nothing is built or signed on a personal machine.
+and published on the [Releases](https://github.com/MSHL-Program/megad/releases) page. Nothing is built or signed on a personal machine.
 
 ## Team roles
 
