@@ -21,7 +21,8 @@ VIAddVersionKey /LANG=1042 "ProductName" "${APPNAME}"
 VIAddVersionKey /LANG=1042 "FileDescription" "${APPNAME} 설치 프로그램"
 VIAddVersionKey /LANG=1042 "FileVersion" "${VERSION}"
 VIAddVersionKey /LANG=1042 "ProductVersion" "${VERSION}"
-VIAddVersionKey /LANG=1042 "LegalCopyright" "MaeGuard"
+VIAddVersionKey /LANG=1042 "CompanyName" "MSHL"
+VIAddVersionKey /LANG=1042 "LegalCopyright" "© 2026 MSHL"
 
 !include "MUI2.nsh"
 !define MUI_ICON "icon.ico"
@@ -65,7 +66,7 @@ Section "${APPNAME} (필수)" SecMain
 
   WriteRegStr HKCU "${UNINST_KEY}" "DisplayName" "${APPNAME}"
   WriteRegStr HKCU "${UNINST_KEY}" "DisplayVersion" "${VERSION}"
-  WriteRegStr HKCU "${UNINST_KEY}" "Publisher" "MaeGuard"
+  WriteRegStr HKCU "${UNINST_KEY}" "Publisher" "MSHL"
   WriteRegStr HKCU "${UNINST_KEY}" "DisplayIcon" "$INSTDIR\icon.ico"
   WriteRegStr HKCU "${UNINST_KEY}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "${UNINST_KEY}" "UninstallString" '"$INSTDIR\uninstall.exe"'
