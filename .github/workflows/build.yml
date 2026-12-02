@@ -47,8 +47,9 @@ jobs:
         shell: pwsh
         run: |
           $tag = "${{ github.event.release.tag_name }}"
-          if ($tag -match '(\d+\.\d+\.\d+)') {
-            $v = $Matches[1]
+          if ($tag -match '(\d+)\.(\d+)(?:\.(\d+))?') {
+            $patch = if ($Matches[3]) { $Matches[3] } else { "0" }
+            $v = "$($Matches[1]).$($Matches[2]).$patch"
             (Get-Content maeguard_gui.py -Raw -Encoding utf8) -replace 'VERSION = "[^"]*"', "VERSION = ""$v""" |
               Set-Content maeguard_gui.py -Encoding utf8 -NoNewline
             "APP_VERSION=$v" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
